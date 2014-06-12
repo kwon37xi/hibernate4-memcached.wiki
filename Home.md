@@ -6,7 +6,22 @@ Hibernate 4 Memcached Second Level Cache Implementation
 * Java 6 or higher
 * Hibernate 4.2 or higher
 
-## Gettings Started
+## Gradle Dependency
+'kr.pe.kwonnam.hibernate4memcached:hibernate4-memcached-core:{version}'
+'kr.pe.kwonnam.hibernate4memcached:hibernate4-memcached-spymemcached-adapter:{version}'
+
+## Maven Dependency
+    <dependency>
+        <groupId>kr.pe.kwonnam.hibernate4memcached</groupId>
+        <artifactId>hibernate4-memcached-core</artifactId>
+        <version>{version}</version>
+    </dependency>
+
+    <dependency>
+        <groupId>kr.pe.kwonnam.hibernate4memcached</groupId>
+        <artifactId>hibernate4-memcached-spymemcached-adapter</artifactId>
+        <version>{version}</version>
+    </dependency>
 
 ## Features
 * supported memcached library
