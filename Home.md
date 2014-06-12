@@ -6,6 +6,15 @@ Hibernate 4 Memcached Second Level Cache Implementation
 * Java 6 or higher
 * Hibernate 4.2 or higher
 
+## Features
+* supported memcached library
+    * spymemcached
+* supported Concurrency Strategy
+    * nonstrict-read-write
+* Region(Namespace) support : Memcached does not have region concept. but this library supports regions.
+  Refer to [Memcached Namespace](https://code.google.com/p/memcached/wiki/NewProgrammingTricks#Namespacing)
+* Many type of memcached adapters : You can add your own memcached adapter. I may add xmemcached, couchbase adapters.
+
 ## Gradle Dependency
 'kr.pe.kwonnam.hibernate4memcached:hibernate4-memcached-core:{version}'
 'kr.pe.kwonnam.hibernate4memcached:hibernate4-memcached-spymemcached-adapter:{version}'
@@ -22,12 +31,3 @@ Hibernate 4 Memcached Second Level Cache Implementation
         <artifactId>hibernate4-memcached-spymemcached-adapter</artifactId>
         <version>{version}</version>
     </dependency>
-
-## Features
-* supported memcached library
-    * spymemcached
-* supported Concurrency Strategy
-    * nonstrict-read-write
-* Region(Namespace) support : Memcached does not have region concept. but this library supports regions.
-  Refer to [Memcached Namespace](https://code.google.com/p/memcached/wiki/NewProgrammingTricks#Namespacing)
-* Many type of memcached adapters : You can add your own memcached adapter. I may add xmemcached, couchbase adapters.
