@@ -18,11 +18,14 @@ Hibernate 4 Memcached Second Level Cache Implementation
 ## Getting Started
 * [Getting Started - 한국어](GettingStarted_KR)
 
-## Gradle Dependency
+## Depdendency
+[hibernate4memcached maven central repository](http://search.maven.org/#browse|-580824628)
+
+### Gradle
     'kr.pe.kwonnam.hibernate4memcached:hibernate4-memcached-core:{version}'
     'kr.pe.kwonnam.hibernate4memcached:hibernate4-memcached-spymemcached-adapter:{version}'
 
-## Maven Dependency
+### Maven
     <dependency>
         <groupId>kr.pe.kwonnam.hibernate4memcached</groupId>
         <artifactId>hibernate4-memcached-core</artifactId>
