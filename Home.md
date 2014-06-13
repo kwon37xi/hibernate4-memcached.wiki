@@ -16,7 +16,7 @@ Hibernate 4 Memcached Second Level Cache Implementation
 * Many type of memcached adapters : You can add your own memcached adapter. I may add xmemcached, couchbase adapters.
 
 ## Getting Started
-* [Getting Started - Korean/한국어](GettingStarted_KR)
+* [Getting Started - Korean/한국어](GettingStarted_KO)
 
 ## Depdendency
 [hibernate4memcached maven central repository](http://search.maven.org/#browse|-580824628)
