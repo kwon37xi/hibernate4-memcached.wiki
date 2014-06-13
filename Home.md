@@ -11,7 +11,7 @@ Hibernate 4 Memcached Second Level Cache Implementation
     * spymemcached
 * supported Concurrency Strategy
     * nonstrict-read-write
-* Region(Namespace) support : Memcached does not have region concept. but this library supports regions.
+* Region(Namespace) support : Memcached does not have region concept, but this library supports regions.
   Refer to [Memcached Namespace](https://code.google.com/p/memcached/wiki/NewProgrammingTricks#Namespacing)
 * Many type of memcached adapters : You can add your own memcached adapter. I may add xmemcached, couchbase adapters.
 
