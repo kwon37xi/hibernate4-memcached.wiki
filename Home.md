@@ -10,9 +10,9 @@ Hibernate 4 Memcached Second Level Cache Implementation
 * Hibernate 4.2 or higher
 
 ## Features
-* supported memcached library
+* Supported memcached library
     * spymemcached
-* supported Concurrency Strategy
+* Supported concurrency strategy
     * nonstrict-read-write
 * Region(Namespace) support : Memcached does not have region concept, but this library supports regions.
   Refer to [Memcached Namespace](https://code.google.com/p/memcached/wiki/NewProgrammingTricks#Namespacing)
