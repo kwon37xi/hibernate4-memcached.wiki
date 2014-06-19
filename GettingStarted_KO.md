@@ -33,7 +33,7 @@ JPA EntityManagerFactory(코드로 작성할 수도 있고 `persistence.xml`에 
 * `hiberante.cache.region_prefix` : 만약 하나의 Memcached 서버군에서 여러 종류의 JPA PersistenceUnit(혹은 여러 종류의 Hibernate Session Factory)가 존재할 때 서로 다른 region_prefix를 지정해주어 키가 겹치지 않도록 한다.
 * `hibernate.cache.provider_configuration_file_resource_path`는 각 캐시 Region별 만료(expiry) 시간 정보를 넣는 Hibernate4Memcached용 설정파일을 지정한다. 이 파일은 Class Path에서 읽어오며, 맨 처음 시작을 `/`로 하면 안된다. 일반 properties 파일과 XML properties 파일 둘 다 지원한다. 생략하고 EntityManagerFectory나 SessionFactoryManager 프라퍼티 설정에 모든 값을 넣어도 상관 없다.
 
-### Hibernate4Memcached Properties
+### Hibernate4MemcachedRegionFactory Properties
 프라퍼티 키는 [kr.pe.kwonnam.hibernate4memcached.Hibernate4MemcachedRegionFactory](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-core/src/main/java/kr/pe/kwonnam/hibernate4memcached/Hibernate4MemcachedRegionFactory.java)에 상수로 존재한다.
 
     h4m.adapter.class=kr.pe.kwonnam.hibernate4memcached.spymemcached.SpyMemcachedAdapter
