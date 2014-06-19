@@ -49,11 +49,9 @@ Refer to [Home](Home) for maven/gradle dependencies.
 ## Entity Cache
 	@org.hibernate.annotations.Cache(region = "[region]", usage = CacheConcurrencyStrategy.NONSTRICT_READ_WRITE)
 	public Class YourEntity implements Serializable {
-		// serialVersionUID
-
 		@OneToMany(fetch = FetchType.LAZY)
 		@JoinColumn(name = "parentId")
-		@org.hibernate.annotations.Cache(region = "관계용 region지정" usage = CacheConcurrencyStrategy.NONSTRICT_READ_WRITE)
+		@org.hibernate.annotations.Cache(region = "[region]" usage = CacheConcurrencyStrategy.NONSTRICT_READ_WRITE)
 		private List<Child> children;
 	}
 
