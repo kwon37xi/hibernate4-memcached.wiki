@@ -8,6 +8,7 @@ Hibernate 4 Memcached Second Level Cache Implementation
 ## Requirements
 * Java 6 or higher
 * Hibernate 4.2 or higher
+* Tested with hibernate 4.2.12
 
 ## Features
 * Supported memcached library
