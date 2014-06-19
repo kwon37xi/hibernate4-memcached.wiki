@@ -53,7 +53,7 @@ JPA EntityManagerFactory(코드로 작성할 수도 있고 `persistence.xml`에 
 * `h4m.adapter.spymemcached.operation.timeout.millis` : Memcached Operation timeout in milliseconds
 * `h4m.adapter.spymemcached.transcoder` : spymemcached 객체 직렬화/역직렬화 transcoder
 * `h4m.adapter.spymemcached.cachekey.prefix` : 캐시 키 생성시 맨 앞에 붙일 prefix. 생략 가능.
-* `h4m.adapter.spymemcached.kryotranscoder.compression.threashold.bytes` : [KryoTranscoder](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/KryoTranscoder.java)는 Lz4로 압축을 하는데, 여기서 지정한 bytes 이상이어야 압축을 수행한다. 그렇지 않으면 압축하지 않은 상태로 데이터 저장.
+* `h4m.adapter.spymemcached.kryotranscoder.compression.threashold.bytes` : [KryoTranscoder](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/KryoTranscoder.java)는 [Lz4](https://github.com/jpountz/lz4-java)로 압축을 하는데, 여기서 지정한 bytes 이상이어야 압축을 수행한다. 그렇지 않으면 압축하지 않은 상태로 데이터 저장.
 
 ### Cache Region 만료(expiry) 시간 설정
 Hibernate4Memcached 프라퍼티 설정과 SpyMemcached 프라퍼티 설정 그리고 Cache Region 만료 시간 설정은 `hibernate.cache.provider_configuration_file_resource_path` 프라퍼티로 지정한 파일에서 하거나 해당 설정 파일을 생략하고 모든 설정을 EntityManagerFactory 혹은 SessionFactory 프라퍼티 설정으로 해도 상관없다.
