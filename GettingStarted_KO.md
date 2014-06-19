@@ -1,7 +1,8 @@
 # hibetnate4-memcached 시작하기
 여기서는 spymemcached-adapter를 기준으로 가장 빠르게 설정하는 방법을 공유한다. JPA를 중심으로 설명한다.
 
-hibernate4-memcached는 Cache Region(Namespace) 개념을 지원하기 때문에 Region eviction이 올바르게 작동하며(다른 대분분의 memcached 구현체는 Region Eviction이 안 됨), 분산 캐시 사용시 Entity Class에 구조 변경이 있으면 `serialVersionUID` 값을 비교하여 버전 변경시 캐시가 없은 것으로 간주하고 캐시를 재생성하게 처리되어 있다(이 처리가 없으면 Entity Class 버전 변경시 오류 발생).
+* hibernate4-memcached는 Cache Region(Namespace) 개념을 지원하기 때문에 Region eviction이 올바르게 작동하며(다른 대분분의 memcached 구현체는 Region Eviction이 안 됨), 
+* 분산 캐시 사용시 **Entity Class에 구조 변경이 있으면 `serialVersionUID` 값을 비교하여 버전 변경시 캐시가 없은 것으로 간주하고 캐시를 재생성**하게 처리되어 있다(이 처리가 없으면 Entity Class 버전 변경시 오류 발생).
 
 0.4.RELEASE 버전 현재 동시성 전략은 `READ_ONLY`와 `NONSTRICT_READ_WRITE`만 지원하며 읽기 전용 엔티티가 아니라면 `NONSTRICT_READ_WRITE`를 기본 전략으로 사용하면 된다.
 
@@ -23,7 +24,7 @@ JPA EntityManagerFactory(코드로 작성할 수도 있고 `persistence.xml`에 
     hibernate.cache.use_structured_entries=false
 
 * `hiberante.cache.region_prefix` : 만약 하나의 Memcached 서버군에서 여러 종류의 JPA PersistenceUnit(혹은 여러 종류의 Hibernate Session Factory)가 존재할 때 서로 다른 region_prefix를 지정해주어 키가 겹치지 않도록 한다.
-* `hibernate.cache.provider_configuration_file_resource_path`는 각 캐시 Region별 만료(expiry) 시간 정보를 넣는 Hibernate4Memcached용 설정파일을 지정한다. 이 파일은 Class Path에서 읽어오며, 맨 처음 시작을 **`/`로 하면 안된다**. 일반 properties 파일과 XML properties 파일 둘 다 지원한다. 생략하고 EntityManagerFectory나 SessionFactoryManager 프라퍼티 설정에 모든 값을 넣어도 상관 없다.
+* `hibernate.cache.provider_configuration_file_resource_path`는 각 캐시 Region별 만료(expiry) 시간 정보를 넣는 Hibernate4Memcached용 설정파일을 지정한다. 이 파일은 Class Path에서 읽어오며, 맨 처음 시작을 `/`로 하면 안된다. 일반 properties 파일과 XML properties 파일 둘 다 지원한다. 생략하고 EntityManagerFectory나 SessionFactoryManager 프라퍼티 설정에 모든 값을 넣어도 상관 없다.
 
 ### Hibernate4Memcached Properties
 프라퍼티 키는 `kr.pe.kwonnam.hibernate4memcached.Hibernate4MemcachedRegionFactory`에 상수로 존재한다.
