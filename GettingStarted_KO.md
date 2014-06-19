@@ -11,7 +11,8 @@
 
 ## 기본 모듈
 Hibernate4Memcache는 총 세가지 단계의 모듈로 구성된다.
-* hibernate4memcached 구현체 : [Hibernate4MemcachedRegionFactory](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-core/src/main/java/kr/pe/kwonnam/hibernate4memcached/Hibernate4MemcachedRegionFactory.java) 클래스로 전체의 뼈대이다.
+
+* Hibernate Second Level(L2) Cache 구현체 : [Hibernate4MemcachedRegionFactory](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-core/src/main/java/kr/pe/kwonnam/hibernate4memcached/Hibernate4MemcachedRegionFactory.java) 클래스로 전체의 뼈대이다.
 * [MemcachedAdapter](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-core/src/main/java/kr/pe/kwonnam/hibernate4memcached/memcached/MemcachedAdapter.java) : Java용 Memcached(혹은 유사 캐시)에 접속하고 데이터를 주고받는 구현체이다. 현재는 [spymemcached](https://code.google.com/p/spymemcached/)에 대한 구현체인 [SpyMemcachedAdapter](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/SpyMemcachedAdapter.java)만 존재한다.
 * Transcoder : MemcachedAdapter들은 Java 객체를 Memcached에 저장하고 읽어올 때(직렬화/역직렬화) 포맷을 지정해줘야 한다. 즉, 자바 객체를 byte[]로 만들고 byte[]를 Java 객체로 변환하는 변환기가 필요하다. 현재 SpyMemcachedAdapter에 대해 [KryoTranscoder](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/KryoTranscoder.java)를 제공하고 있다.
 
