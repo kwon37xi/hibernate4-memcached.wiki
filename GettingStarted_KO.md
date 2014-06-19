@@ -100,3 +100,11 @@ Query Hint 종류는 같다. 다음과 같이 Hint를 지정한다.
 
     final JPAQuery yourEntityQuery = (JPAQuery)from(qYourEntity);
     yourEntityQuery.setHint("org.hibernate.cacheable", "true");
+
+## 주의할 점
+* Region 이름은 Memcached의 Key로 사용되므로 memcached key로 사용할 수 있는 문자열로 지정해야한다.
+* `serialVersionUID`는 아예 지정을 하지 않고 JVM이 스스로 판단하게 하거나 만일 직접 지정했다면 항상 클래스 변경시마다 값을 철저히 바꿔줘야한다.
+
+## 참조
+* http://kwonnam.pe.kr/wiki/java/hibernate/cache
+* [Hibernate Improving Performance](https://docs.jboss.org/hibernate/orm/4.2/manual/en-US/html/ch20.html)
