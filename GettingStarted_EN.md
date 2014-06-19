@@ -4,6 +4,8 @@ This document is about [hibernate4-memcached implementation - Hibernate4Memcache
 
 Currently supported concurrency strategis are `READ_ONLY`, `NONSTRICT_READ_WRITE`.
 
+Refer to [Home](Home) for maven/gradle dependencies.
+
 ## JPA/Hibernate properties
 ### hibernate properties
     hibernate.cache.use_second_level_cache=true
