@@ -32,7 +32,7 @@ Refer to [Home](Home) for maven/gradle dependencies.
 
 * `h4m.adapter.spymemcached.hashalgorithm` : [net.spy.memcached.DefaultHashAlgorithm](https://github.com/dustin/java-memcached-client/blob/master/src/main/java/net/spy/memcached/DefaultHashAlgorithm.java) enum value.
 * `h4m.adapter.spymemcached.cachekey.prefix` : optional. memcached cache key prefix.(for when you use one memcached server for many kind caches, it will help you not to conflict each caches.
-* `h4m.adapter.spymemcached.kryotranscoder.compression.threashold.bytes` : [KryoTranscoder](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/KryoTranscoder.java) compress data with [lz4](https://github.com/jpountz/lz4-java) when the size of data is over this property value.
+* `h4m.adapter.spymemcached.kryotranscoder.compression.threashold.bytes` : [KryoTranscoder](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/KryoTranscoder.java) compress data with [lz4](https://github.com/jpountz/lz4-java) when the size of data is over this property value. If you set this value too small, it's just wasting CPU.
 
 ### Cache region expiry seconds properties
     h4m.expiry.seconds=600 # 10분
