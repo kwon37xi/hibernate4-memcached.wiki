@@ -61,6 +61,7 @@ Refer to [Home](Home) for maven/gradle dependencies.
 ## Query Cache
 * `org.hibernate.cacheable=true`
 * `org.hibernate.cacheRegion=[query cache region]` : optionial. If missed, `org.hibernate.cache.internal.StandardQueryCache` is used.
+* Hibernate generate very long cache key for query. SpyMemcachedAdapter hashes the key with MD5 and `hashCode()` to shorten the key.
 
 ### Named Query
 	@Entity
@@ -76,7 +77,6 @@ Refer to [Home](Home) for maven/gradle dependencies.
 	public class Book implements Serializable {
 
 ### Spring Data JPA
-
     @QueryHints({@QueryHint(name = "org.hibernate.cacheable", value = "true") })
     List<YourEntity> findBySomething(Param yourparam);
 
