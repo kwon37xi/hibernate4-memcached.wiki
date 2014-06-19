@@ -27,12 +27,12 @@ JPA EntityManagerFactory(코드로 작성할 수도 있고 `persistence.xml`에 
 * `hibernate.cache.provider_configuration_file_resource_path`는 각 캐시 Region별 만료(expiry) 시간 정보를 넣는 Hibernate4Memcached용 설정파일을 지정한다. 이 파일은 Class Path에서 읽어오며, 맨 처음 시작을 `/`로 하면 안된다. 일반 properties 파일과 XML properties 파일 둘 다 지원한다. 생략하고 EntityManagerFectory나 SessionFactoryManager 프라퍼티 설정에 모든 값을 넣어도 상관 없다.
 
 ### Hibernate4Memcached Properties
-프라퍼티 키는 `kr.pe.kwonnam.hibernate4memcached.Hibernate4MemcachedRegionFactory`에 상수로 존재한다.
+프라퍼티 키는 [kr.pe.kwonnam.hibernate4memcached.Hibernate4MemcachedRegionFactory](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-core/src/main/java/kr/pe/kwonnam/hibernate4memcached/Hibernate4MemcachedRegionFactory.java)에 상수로 존재한다.
 
     h4m.adapter.class=kr.pe.kwonnam.hibernate4memcached.spymemcached.SpyMemcachedAdapter
 
 ### SpyMemcachedAdapter Properties
-프라퍼티 키는 `kr.pe.kwonnam.hibernate4memcached.spymemcached.SpyMemcachedAdapter`에 상수로 존재한다.
+프라퍼티 키는 [kr.pe.kwonnam.hibernate4memcached.spymemcached.SpyMemcachedAdapter](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/SpyMemcachedAdapter.java)에 상수로 존재한다.
 
     h4m.adapter.spymemcached.hosts=localhost:11211,yourhost:11211
     h4m.adapter.spymemcached.hashalgorithm=KETAMA_HASH
@@ -51,9 +51,9 @@ JPA EntityManagerFactory(코드로 작성할 수도 있고 `persistence.xml`에 
 ### Cache Region 만료(expiry) 시간 설정
 Hibernate4Memcached 프라퍼티 설정과 SpyMemcached 프라퍼티 설정 그리고 Cache Region 만료 시간 설정은 `hibernate.cache.provider_configuration_file_resource_path` 프라퍼티로 지정한 파일에서 하거나 해당 설정 파일을 생략하고 모든 설정을 EntityManagerFactory 혹은 SessionFactory 프라퍼티 설정으로 해도 상관없다.
 
-단, 설정 파일을 지정했고 *Factory의 프라퍼티 설정과 설정 파일 설정이 동시에 존재할 경우 **설정 파일 설정이 우선한다**.
+단, 설정 파일을 지정했고 Factory의 프라퍼티 설정과 설정 파일 설정이 동시에 존재할 경우 **설정 파일 설정이 우선한다**.
 
-개인적으로는 JPA 사용시 따로 설정파일을 만드는 것 보다는 `persistence.xml`에 모든 설정을 넣는 것을 더 선혼한다.
+개인적으로는 JPA 사용시 따로 설정파일을 만드는 것 보다는 `persistence.xml`에 모든 설정을 넣는 것을 더 선호한다.
 
     h4m.expiry.seconds=600 # 10분
     h4m.expiry.seconds.[CacheRegionPrefix].org.hibernate.cache.spi.UpdateTimestampsCache=86400 # 하루
