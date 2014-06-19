@@ -81,6 +81,22 @@ Hibernate4Memcached 프라퍼티 설정과 SpyMemcached 프라퍼티 설정 그�
 
 * Entity 자체에 지정하고 엔티티와 연관을 맞는 데이터 목록도 캐시하고자 한다면 연관 부분에도 `@Cache`를 명시해야 한다.
 * 모든 Entity는 **Serializable**을 구현해야한다.
-* serialVersionUID 명시는 권하지 않는다. JVM이 자동 생성해주는 것이 더 편리하고 안전하다. Eclipse에서 경고가 발생하면 클래스에 `@SuppressWarnings("serial")` 지정
+* `serialVersionUID` 명시는 권하지 않는다. JVM이 자동 생성해주는 것이 더 편리하고 안전하다. Eclipse에서 경고가 발생하면 클래스에 `@SuppressWarnings("serial")` 지정한다. 만약 이 값을 명시했다면 클래스가 변경 될 때마다 개발자가 철저하게 값을 변경해주어야 에러 없이 캐시가 가능해진다.
 
 ## Query에 캐시 적용
+
+### 일반적인 쿼리
+* Criteria나 JPQL, HQL 등으로 쿼리를 생성할 때 Hint로 ``org.hibernate.cacheable`` 값을 ``true``로 지정하면, 기본 쿼리 캐시 Region(`[CacheRegionPrefix].org.hibernate.cache.internal.StandardQueryCache`)에 캐시된다.
+* ``org.hibernate.cacheRegion`` Hint에 캐시 region 이름을 지정하면 원하는 Region에 캐시를 저장할 수 있다. 굳이 쿼리에 대해 region을 지정할 필요는 없어 보인다.
+
+### Spring Data JPA
+Query Hint 종류는 같다. 다음과 같은 방식으로 Repository Interface에 쿼리 힌트를 주면 된다.
+
+    @QueryHints({@QueryHint(name = "org.hibernate.cacheable", value = "true") })
+    List<YourEntity> findBySomething(Param yourparam);
+
+### JPA Query DSL 
+Query Hint 종류는 같다. 다음과 같이 Hint를 지정한다.
+
+    final JPAQuery yourEntityQuery = (JPAQuery)from(qYourEntity);
+    yourEntityQuery.setHint("org.hibernate.cacheable", "true");
