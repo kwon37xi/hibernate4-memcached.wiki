@@ -96,6 +96,21 @@ Hibernate4Memcached 프라퍼티 설정과 SpyMemcached 프라퍼티 설정 그�
 * Criteria나 JPQL, HQL 등으로 쿼리를 생성할 때 Hint로 ``org.hibernate.cacheable`` 값을 ``true``로 지정하면, 기본 쿼리 캐시 Region(`[CacheRegionPrefix].org.hibernate.cache.internal.StandardQueryCache`)에 캐시된다.
 * ``org.hibernate.cacheRegion`` Hint에 캐시 region 이름을 지정하면 원하는 Region에 캐시를 저장할 수 있다. 굳이 쿼리에 대해 region을 지정할 필요는 없어 보인다.
 
+### Named Query
+Query Hint 종류는 같다. 다음과 같은 방식으로 힌트를 지정한다.
+
+    @Entity
+    @Table(name = "books")
+    @NamedQuery(name = "Book.byEdition",
+            query = "from Book where edition=:edition",
+            hints = {
+                    @QueryHint(name = "org.hibernate.cacheable", value = "true"),
+                    @QueryHint(name = "org.hibernate.cacheRegion", value = "book-by-named-edition")
+            }
+    )
+    @org.hibernate.annotations.Cache(usage = CacheConcurrencyStrategy.NONSTRICT_READ_WRITE, region = "books")
+    public class Book implements Serializable {
+
 ### Spring Data JPA
 Query Hint 종류는 같다. 다음과 같은 방식으로 Repository Interface에 쿼리 힌트를 주면 된다.
 
