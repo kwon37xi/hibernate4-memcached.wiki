@@ -127,6 +127,8 @@ Query Hint 종류는 같다. 다음과 같이 Hint를 지정한다.
 ## 주의할 점
 * Region 이름은 Memcached의 Key로 사용되므로 memcached key로 사용할 수 있는 문자열로 지정해야한다.
 * `serialVersionUID`는 아예 지정을 하지 않고 JVM이 스스로 판단하게 하거나 만일 직접 지정했다면 항상 클래스 변경시마다 값을 철저히 바꿔줘야한다.
+* Memcached key byte max size : 250 bytes
+* Memcached max expiry seconds : 30일(2592000 초)
 
 ## 참조
 * http://kwonnam.pe.kr/wiki/java/hibernate/cache
