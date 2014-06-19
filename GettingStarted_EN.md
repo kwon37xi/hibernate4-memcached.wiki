@@ -58,7 +58,7 @@ Refer to [Home](Home) for maven/gradle dependencies.
 	}
 
 * **MUST implement Serializable**
-* I recommend NOT specify `serialVersionUID`. I think it's better to let JVM generat `servialVersionUID`.
+* I recommend NOT specify `serialVersionUID`. I think it's better to let JVM generate `servialVersionUID`.
 
 ## Query Cache
 * `org.hibernate.cacheable=true`
