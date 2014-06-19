@@ -86,3 +86,6 @@ Refer to [Home](Home) for maven/gradle dependencies.
 * Beware of memcached limitations.
  * Key bytes max size : 250 bytes
  * Max expiry seconds : 30 days(2592000 seconds)
+
+## References
+* [Hibernate Imporoving Performance](https://docs.jboss.org/hibernate/orm/4.2/manual/en-US/html/ch20.html)
