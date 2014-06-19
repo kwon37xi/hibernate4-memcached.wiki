@@ -4,7 +4,7 @@ This page is about [hibernate4-memcached implementation - Hibernate4MemcachedReg
 
 Currently supported concurrency strategis are `READ_ONLY`, `NONSTRICT_READ_WRITE`.
 
-Memcached does not have region(namespace) concept but this cache implementation support region conecpt. Refer to [Memcached Namespacing](https://code.google.com/p/memcached/wiki/NewProgrammingTricks#Namespacing)
+Memcached does not have region(namespace) concept but this cache implementation supports region conecpt. Refer to [Memcached Namespacing](https://code.google.com/p/memcached/wiki/NewProgrammingTricks#Namespacing)
 
 Refer to [Home](Home) for maven/gradle dependencies.
 
