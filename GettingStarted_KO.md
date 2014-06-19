@@ -7,7 +7,7 @@ hibernate4-memcached는 Cache Region(Namespace) 개념을 지원하기 때문에
 [Home](Home) 위키 페이지의 Dependency를 기준으로 Maven/Gradle 등에 의존성을 추가한다.
 
 ## JPA/Hibernate 설정
-JPA EntityManagerFactory(`persistence.xml`) 혹은 Hibernate SessionFactory에 프라퍼티를 다음과 같이 설정한다.
+JPA EntityManagerFactory(코드로 작성할 수도 있고 `persistence.xml`에 직접 기술할 수도 있음) 혹은 Hibernate SessionFactory에 프라퍼티를 다음과 같이 설정한다.
 
 ### Hibernate Properties
 모든 Hibernate 프라퍼티의 키는 [org.hibernate.cfg.AvailableSettings](http://docs.jboss.org/hibernate/stable/core/javadocs/org/hibernate/cfg/AvailableSettings.html)에서 상수로 존재한다.
@@ -21,7 +21,7 @@ JPA EntityManagerFactory(`persistence.xml`) 혹은 Hibernate SessionFactory에 �
     hibernate.cache.use_structured_entries=false
 
 * `hiberante.cache.region_prefix` : 만약 하나의 Memcached 서버군에서 여러 종류의 JPA PersistenceUnit(혹은 여러 종류의 Hibernate Session Factory)가 존재할 때 서로 다른 region_prefix를 지정해주어 키가 겹치지 않도록 한다.
-* `hibernate.cache.provider_configuration_file_resource_path`는 각 캐시 Region별 만료(expiry) 시간 정보를 넣는 Hibernate4Memcached용 설정파일을 지정한다. 이 파일은 Class Path에서 읽어오며, 맨 처음 시작을 **`/`로 하면 안된다**.
+* `hibernate.cache.provider_configuration_file_resource_path`는 각 캐시 Region별 만료(expiry) 시간 정보를 넣는 Hibernate4Memcached용 설정파일을 지정한다. 이 파일은 Class Path에서 읽어오며, 맨 처음 시작을 **`/`로 하면 안된다**. 일반 properties 파일과 XML properties 파일 둘 다 지원한다. 생략하고 EntityManagerFectory나 SessionFactoryManager 프라퍼티 설정에 모든 값을 넣어도 상관 없다.
 
 ### Hibernate4Memcached Properties
 프라퍼티 키는 `kr.pe.kwonnam.hibernate4memcached.Hibernate4MemcachedRegionFactory`에 상수로 존재한다.
@@ -44,6 +44,22 @@ JPA EntityManagerFactory(`persistence.xml`) 혹은 Hibernate SessionFactory에 �
 * `h4m.adapter.spymemcached.transcoder` : spymemcached 객체 직렬화/역직렬화 transcoder
 * `h4m.adapter.spymemcached.cachekey.prefix` : 캐시 키 생성시 맨 앞에 붙일 prefix. 생략 가능.
 * `h4m.adapter.spymemcached.kryotranscoder.compression.threashold.bytes` : KryoTranscoder는 Lz4로 압축을 하는데, 여기서 지정한 bytes 이상이어야 압축을 수행한다. 그렇지 않으면 압축하지 않은 상태로 데이터 저장.
+
+### Cache Region 만료(expiry) 시간 설정
+Hibernate4Memcached 프라퍼티 설정과 SpyMemcached 프라퍼티 설정 그리고 Cache Region 만료 시간 설정은 `hibernate.cache.provider_configuration_file_resource_path` 프라퍼티로 지정한 파일에서 하거나 해당 설정 파일을 생략하고 모든 설정을 EntityManagerFactory 혹은 SessionFactory 프라퍼티 설정으로 해도 상관없다.
+
+단, 설정 파일을 지정했고 *Factory의 프라퍼티 설정과 설정 파일 설정이 동시에 존재할 경우 **설정 파일 설정이 우선한다**.
+
+    h4m.expiry.seconds=600 # 10분
+    h4m.expiry.seconds.[CacheRegionPrefix].org.hibernate.cache.spi.UpdateTimestampsCache=86400 # 하루
+    h4m.expiry.seconds.[CacheRegionPrefix].org.hibernate.cache.internal.StandardQueryCache=3600 # 1 시간
+    h4m.expiry.seconds.[CacheRegionPrefix].[region]=1800 # 30분
+
+* `h4m.expiry.seconds` : Region에 대한 만료 시간을 지정 안했을 경우 기본값으로 사용되는 만료시간.
+* `[CacheRegionPrefix]` : 이는 위에서 `hiberante.cache.region_prefix`로 설정한 값으로 대체 할 것.
+* `[region]` : 각 캐시의 region으로 지정한다. 각 Entity Region은 보통 해당 Entity 클래스의 Fully Qualified Class Name이며, 이 FQCN은 지나치게 기므로 가능하면 명확하게 Region 이름을 정해주는 것이 좋다.
+* `h4m.expiry.seconds.[CacheRegionPrefix].org.hibernate.cache.spi.UpdateTimestampsCache` : 캐시의 데이터 정합성을 맞추는데 사용하는 Hibernate의 기본 UpdateTimestampsCache 캐시
+* `h4m.expiry.seconds.[CacheRegionPrefix].org.hibernate.cache.internal.StandardQueryCache` : 사용자 정의 쿼리의 결과를 저장하는 기콘 쿼리 캐시 Region. 쿼리에 대해서도 캐시 Region을 명시할 수도 있다.
 
 ## Entity에 적용
 
