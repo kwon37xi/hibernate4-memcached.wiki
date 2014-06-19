@@ -33,3 +33,53 @@ Currently supported concurrency strategis are `READ_ONLY`, `NONSTRICT_READ_WRITE
 * `h4m.adapter.spymemcached.kryotranscoder.compression.threashold.bytes` : [KryoTranscoder](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/KryoTranscoder.java) compress data when the size of data is over this property value.
 
 ### Cache region expiry seconds properties
+    h4m.expiry.seconds=600 # 10분
+    h4m.expiry.seconds.[CacheRegionPrefix].org.hibernate.cache.spi.UpdateTimestampsCache=86400 # a day
+    h4m.expiry.seconds.[CacheRegionPrefix].org.hibernate.cache.internal.StandardQueryCache=3600 # 1 hour
+
+    h4m.expiry.seconds.[CacheRegionPrefix].[region]=1800 # 30 minutes
+
+* `h4m.expiry.seconds` : default expiry seconds for all cache regions.
+* `h4m.expiry.seconds.[CacheRegionPrefix].org.hibernate.cache.spi.UpdateTimestampsCache` : for UpdateTimestampsCache
+* `h4m.expiry.seconds.[CacheRegionPrefix].org.hibernate.cache.internal.StandardQueryCache` : for default query cache
+* `h4m.expiry.seconds.[CacheRegionPrefix].[region]` : for your own regions.
+
+## Entity Cache
+	@org.hibernate.annotations.Cache(region = "[region]", usage = CacheConcurrencyStrategy.NONSTRICT_READ_WRITE)
+	public Class YourEntity implements Serializable {
+		// serialVersionUID
+
+		@OneToMany(fetch = FetchType.LAZY)
+		@JoinColumn(name = "parentId")
+		@org.hibernate.annotations.Cache(region = "관계용 region지정" usage = CacheConcurrencyStrategy.NONSTRICT_READ_WRITE)
+		private List<Child> children;
+	}
+
+* **MUST implement Serializable**
+* I recommend NOT specify `serialVersionUID`. I think it's better to let JVM generat `servialVersionUID`.
+
+## Query Cache
+* `org.hibernate.cacheable=true`
+* `org.hibernate.cacheRegion=[query cache region]` : optionial. If missed, `org.hibernate.cache.internal.StandardQueryCache` is used.
+
+### Named Query
+	@Entity
+	@Table(name = "books")
+	@NamedQuery(name = "Book.byEdition",
+			query = "from Book where edition=:edition",
+			hints = {
+					@QueryHint(name = "org.hibernate.cacheable", value = "true"),
+					@QueryHint(name = "org.hibernate.cacheRegion", value = "book-by-named-edition")
+			}
+	)
+	@org.hibernate.annotations.Cache(usage = CacheConcurrencyStrategy.NONSTRICT_READ_WRITE, region = "books")
+	public class Book implements Serializable {
+
+### Spring Data JPA
+
+    @QueryHints({@QueryHint(name = "org.hibernate.cacheable", value = "true") })
+    List<YourEntity> findBySomething(Param yourparam);
+
+## caution
+* Region name and cache key prefix are used for memcached key. So you have to set the values whch can be used as memcached key.
+* I recommend not specifying `serrialVersionUID`.
