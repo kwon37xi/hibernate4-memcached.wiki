@@ -35,7 +35,7 @@ Refer to [Home](Home) for maven/gradle dependencies.
 * `h4m.adapter.spymemcached.kryotranscoder.compression.threashold.bytes` : [KryoTranscoder](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/KryoTranscoder.java) compress data with [lz4](https://github.com/jpountz/lz4-java) when the size of data is over this property value. If you set this value too small, it's just wasting CPU.
 
 ### Cache region expiry seconds properties
-    h4m.expiry.seconds=600 # 10분
+    h4m.expiry.seconds=600 # 10 minutes
     h4m.expiry.seconds.[CacheRegionPrefix].org.hibernate.cache.spi.UpdateTimestampsCache=86400 # a day
     h4m.expiry.seconds.[CacheRegionPrefix].org.hibernate.cache.internal.StandardQueryCache=3600 # 1 hour
 
