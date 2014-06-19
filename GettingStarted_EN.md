@@ -83,3 +83,6 @@ Refer to [Home](Home) for maven/gradle dependencies.
 ## caution
 * Region name and cache key prefix are used for memcached key. So you have to set the values whch can be used as memcached key.
 * I recommend not specifying `serrialVersionUID`.
+* Beware of memcached limitations.
+ * Key bytes max size : 250 bytes
+ * Max expiry seconds : 30 days(2592000 seconds)
