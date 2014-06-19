@@ -130,7 +130,7 @@ Query Hint 종류는 같다. 다음과 같이 Hint를 지정한다.
 * Memcached 자체 제약 사항들을 주의해야한다.
  * Memcached key byte max size : 250 bytes
  * Memcached max expiry seconds : 30일(2592000 초)
- * Memcache Key로 지정할 수 있는 문자가 존재할 수 있음.
+ * Memcache Key로 지정할 수 없는 문자가 존재할 수 있음.
 
 ## 참조
 * http://kwonnam.pe.kr/wiki/java/hibernate/cache
