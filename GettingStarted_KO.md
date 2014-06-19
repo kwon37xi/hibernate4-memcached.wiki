@@ -53,6 +53,8 @@ Hibernate4Memcached 프라퍼티 설정과 SpyMemcached 프라퍼티 설정 그�
 
 단, 설정 파일을 지정했고 *Factory의 프라퍼티 설정과 설정 파일 설정이 동시에 존재할 경우 **설정 파일 설정이 우선한다**.
 
+개인적으로는 JPA 사용시 따로 설정파일을 만드는 것 보다는 `persistence.xml`에 모든 설정을 넣는 것을 더 선혼한다.
+
     h4m.expiry.seconds=600 # 10분
     h4m.expiry.seconds.[CacheRegionPrefix].org.hibernate.cache.spi.UpdateTimestampsCache=86400 # 하루
     h4m.expiry.seconds.[CacheRegionPrefix].org.hibernate.cache.internal.StandardQueryCache=3600 # 1 시간
@@ -64,6 +66,21 @@ Hibernate4Memcached 프라퍼티 설정과 SpyMemcached 프라퍼티 설정 그�
 * `h4m.expiry.seconds.[CacheRegionPrefix].org.hibernate.cache.spi.UpdateTimestampsCache` : 캐시의 데이터 정합성을 맞추는데 사용하는 Hibernate의 기본 UpdateTimestampsCache 캐시
 * `h4m.expiry.seconds.[CacheRegionPrefix].org.hibernate.cache.internal.StandardQueryCache` : 사용자 정의 쿼리의 결과를 저장하는 기콘 쿼리 캐시 Region. 쿼리에 대해서도 캐시 Region을 명시할 수도 있다.
 
-## Entity에 적용
+## Entity에 캐시 적용
+실제 Cache 적용시 JPA 애노테이션 보다는 Hibernate의 [@org.hibernate.annotations.Cache](http://docs.jboss.org/hibernate/orm/4.2/javadocs/org/hibernate/annotations/Cache.html) 애노테이션 사용을 더 권한다.
 
-## Query에 적용
+    @org.hibernate.annotations.Cache(region = "region지정", usage = CacheConcurrencyStrategy.NONSTRICT_READ_WRITE)
+    public Class YourEntity implements Serializable {
+        // serialVersionUID는 지정하지 않고 JVM이 스스로 결정하게 두는 것을 권한다.
+
+        @OneToMany(fetch = FetchType.LAZY)
+        @JoinColumn(name = "parentId")
+        @org.hibernate.annotations.Cache(region = "관계용 region지정" usage = CacheConcurrencyStrategy.NONSTRICT_READ_WRITE)
+        private List<Child> children;
+    }
+
+* Entity 자체에 지정하고 엔티티와 연관을 맞는 데이터 목록도 캐시하고자 한다면 연관 부분에도 `@Cache`를 명시해야 한다.
+* 모든 Entity는 **Serializable**을 구현해야한다.
+* serialVersionUID 명시는 권하지 않는다. JVM이 자동 생성해주는 것이 더 편리하고 안전하다. Eclipse에서 경고가 발생하면 클래스에 `@SuppressWarnings("serial")` 지정
+
+## Query에 캐시 적용
