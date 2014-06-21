@@ -84,7 +84,7 @@ Refer to [Home](Home) for maven/gradle dependencies.
     @QueryHints({@QueryHint(name = "org.hibernate.cacheable", value = "true") })
     List<YourEntity> findBySomething(Param yourparam);
 
-## Cautions
+## Caution
 * Region name and cache key prefix are used for memcached key. So you have to set the values whch can be used as memcached key.
 * I recommend not specifying `serrialVersionUID`.
 * Beware of memcached limitations.
