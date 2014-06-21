@@ -11,3 +11,13 @@
 * `hibernate.cache.region.factory_class` : this property indicates the cache implementation class `Hibernate4MemcachedRegionFactory`
 * `hibernate.cache.default_cache_concurrency_strategy` : currently only `READ_ONLY`, `NONSTRICT_READ_WRITE` supported
 * `hibernate.cache.provider_configuration_file_resource_path` : optional. You can set all properties in JPA EntityManagerFactory properties(including `persistence.xml`) or SessionFactory properties or the file indicated by this property. The file must be in classpath. The property value must NOT start with `/`.
+
+## configuration properties for Hibernate4MemcachedRegionFactory
+    h4m.adapter.class=kr.pe.kwonnam.hibernate4memcached.spymemcached.SpyMemcachedAdapter
+    h4m.timestamper.class=kr.pe.kwonnam.hibernate4memcached.timestamper.HibernateCacheTimestamperMemcachedImpl
+
+* `h4m.adapter.class` indicates Memcached Adapter class. Currently there is only [SpyMemcachedAdapter](SpyMemcachedAdapter)
+* `h4m.timestamper.class` indicates timestamp class. 
+  * optional.
+  * `kr.pe.kwonnam.hibernate4memcached.timestamper.HibernateCacheTimestamperJvmImpl` : Default timestamper when the property is missing. It uses JVM `System.currentTimeMillis()` for timestamp. Because of that it does not guarantee strictly increasing timestamp values in multiple JVM instances.
+  * `kr.pe.kwonnam.hibernate4memcached.timestamper.HibernateCacheTimestamperMemcachedImpl` : it uses memcached incr for timestamp. It can be slow because it accesses memcached every time whenever `next()` called but it guarantees increasing timestamp values.
