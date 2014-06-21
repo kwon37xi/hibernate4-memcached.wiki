@@ -15,7 +15,7 @@ Hibernate 4 Memcached Second Level Cache Implementation
     * spymemcached
 * Supported concurrency strategy
     * READ_ONLY
-    * NONSTRICT-READ-WRITE : recommended
+    * NONSTRICT_READ_WRITE : recommended
 * Region(Namespace) support : Memcached does not have region concept, but this library supports regions.
   Refer to [Memcached Namespace](https://code.google.com/p/memcached/wiki/NewProgrammingTricks#Namespacing)
 * Shortening query cache key : When you use query cache, the query cache key is too long for memcached key(max 250). So the key is shortened by MD5 + hashCode().
