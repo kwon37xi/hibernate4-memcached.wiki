@@ -20,4 +20,4 @@
 * `h4m.timestamper.class` indicates timestamp class. 
   * optional.
   * `kr.pe.kwonnam.hibernate4memcached.timestamper.HibernateCacheTimestamperJvmImpl` : Default timestamper when the property is missing. It uses JVM `System.currentTimeMillis()` for timestamp. Because of that it does not guarantee strictly increasing timestamp values in multiple JVM instances.
-  * `kr.pe.kwonnam.hibernate4memcached.timestamper.HibernateCacheTimestamperMemcachedImpl` : it uses memcached incr for timestamp. It can be slow because it accesses memcached every time whenever `next()` called but it guarantees increasing timestamp values.
+  * `kr.pe.kwonnam.hibernate4memcached.timestamper.HibernateCacheTimestamperMemcachedImpl` : it uses memcached incr for timestamp. It can be slow because it accesses memcached every time whenever `next()` called but it guarantees strictly increasing timestamp values.
