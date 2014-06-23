@@ -95,7 +95,7 @@ Hibernate4Memcached 프라퍼티 설정과 SpyMemcached 프라퍼티 설정 그�
 ### 일반적인 쿼리
 * Criteria나 JPQL, HQL 등으로 쿼리를 생성할 때 Hint로 ``org.hibernate.cacheable`` 값을 ``true``로 지정하면, 기본 쿼리 캐시 Region(`[CacheRegionPrefix].org.hibernate.cache.internal.StandardQueryCache`)에 캐시된다.
 * ``org.hibernate.cacheRegion`` Hint에 캐시 region 이름을 지정하면 원하는 Region에 캐시를 저장할 수 있다. 굳이 쿼리에 대해 region을 지정할 필요는 없어 보인다.
-* Hibernate는 Query Cache Key를 매우 길게(쿼리 문자열 전체와 부가 정보를 Key로 지정함) 생성해서 memcached의 key 길이 제한(250 bytes)를 넘기는 경우가 생긴다. SpyMemcachedAdapter는 너무 긴 Cache Key가 지정되면 MD5와 해당 키 문자열의 `hashCode()` 값을 조합하여 새로운 키를 생성한다.
+* Hibernate는 Query Cache Key를 매우 길게(쿼리 문자열 전체와 부가 정보를 Key로 지정함) 생성해서 memcached의 key 길이 제한(250 bytes)를 넘기는 경우가 생긴다. hibernate4-memcached는 Query Cache Key를 MD5와 해당 키 문자열의 `hashCode()` 값을 조합하여 새로운 키를 생성한다.
 
 ### Named Query
 Query Hint 종류는 같다. 다음과 같은 방식으로 힌트를 지정한다.
