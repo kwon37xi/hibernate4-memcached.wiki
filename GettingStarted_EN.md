@@ -6,7 +6,7 @@ You can make and use your own [MemcachedAdapter](https://github.com/kwon37xi/hib
 
 * Currently supported concurrency strategis are `READ_ONLY`, `NONSTRICT_READ_WRITE`.
 * Memcached does not have region(namespace) concept but this cache implementation supports region conecpt. Refer to [Memcached Namespacing](https://code.google.com/p/memcached/wiki/NewProgrammingTricks#Namespacing)
-* When entity classes are changed, hibernate4-memcached checks serialVersionUID of those classes and if the serialVersionUIDs are different, it ignores cached data quietly. So you must change serialVersionUID when class's fields are changed or just let JVM change the serialVersionUID.
+* When entity classes are changed, hibernate4-memcached checks `serialVersionUID` of those classes and if the `serialVersionUID`s are different, it ignores cached data quietly. So you must change `serialVersionUID` when class's fields are changed or just let JVM change the `serialVersionUID`.
 
 Refer to [Home](Home) for maven/gradle dependencies.
 
