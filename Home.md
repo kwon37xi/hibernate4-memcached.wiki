@@ -3,7 +3,7 @@
 Hibernate 4 Memcached Second Level Cache Implementation
 
 ## Current stable version
-0.4.RELEASE
+0.5
 
 ## Requirements
 * Java 6 or higher
@@ -26,7 +26,7 @@ Hibernate 4 Memcached Second Level Cache Implementation
 * [Getting Started - Korean/한국어](GettingStarted_KO)
 
 ## Depdendency
-[hibernate4memcached maven central repository](http://search.maven.org/#browse|-580824628)
+[hibernate4memcached maven central repository](http://central.maven.org/maven2/kr/pe/kwonnam/hibernate4memcached/)
 
 ### Gradle
     kr.pe.kwonnam.hibernate4memcached:hibernate4-memcached-core:{version}
