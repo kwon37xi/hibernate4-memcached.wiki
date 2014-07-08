@@ -15,7 +15,7 @@
 * `h4m.adapter.spymemcached.transcoder` : spymemcached object transcoder implementation class name. Currently only `kr.pe.kwonnam.hibernate4memcached.spymemcached.KryoTranscoder` supported.
 * `h4m.adapter.spymemcached.cachekey.prefix` : optional. memcached cache key prefix.(for when you use one memcached server for many kind caches, it will help you not to conflict each caches.
 * `h4m.adapter.spymemcached.auth.generator` : optional. When memcached server requires authentication, set this property value with [AuthDescriptorGenerator](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/AuthDescriptorGenerator.java) implementation class name. Currently only [PlainAuthDescriptorGenerator](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/authdescriptorgenerator/PlainAuthDescriptorGenerator.java) supported.
-* `h4m.adapter.spymemcached.auth.waittime.millis` : optional. Authentication wait timeout in milliseconds.
+* `h4m.adapter.spymemcached.auth.waittime.millis` : optional. Authentication wait timeout in milliseconds. Default 1000ms.
 
 ### Transcoder
 Transocder is spymemcached cache data serialize/deserialze class.
