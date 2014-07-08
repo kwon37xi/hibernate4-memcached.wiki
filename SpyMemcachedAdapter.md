@@ -31,3 +31,8 @@
 
 This implementation suppors PLAIN username/password SASL authentication.
 
+    h4m.adapter.spymemcached.auth.plain.username=saslusername
+    h4m.adapter.spymemcached.auth.plain.password=saslpassword
+
+* `h4m.adapter.spymemcached.auth.plain.username` : SASL username
+* `h4m.adapter.spymemcached.auth.plain.password` : SASL password
