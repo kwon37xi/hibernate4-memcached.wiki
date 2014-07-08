@@ -20,10 +20,10 @@
 ### configuration properties for KryoTranscoder
 [KryoTranscoder](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/KryoTranscoder.java) is currently only supported spymemcached transcoder implementation. You can make your own transcoder.
 
-* KryoTranscoder compress the cached data with [lz4 compression library](https://github.com/jpountz/lz4-java).
+KryoTranscoder compresses the cached data with [lz4 compression library](https://github.com/jpountz/lz4-java).
 
     h4m.adapter.spymemcached.kryotranscoder.compression.threashold.bytes=20000
-    
+
 * `h4m.adapter.spymemcached.kryotranscoder.compression.threashold.bytes` indicates data bytes threashold for compression. If it's too small, that's not effective, just consumes more cpu. I think more than 20kb is ok.
 
 ### configuration properties for PlainAuthDescriptorGenerator
