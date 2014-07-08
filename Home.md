@@ -25,6 +25,10 @@ Hibernate 4 Memcached Second Level Cache Implementation
 * [Getting Started - English](GettingStarted_EN)
 * [Getting Started - Korean/한국어](GettingStarted_KO)
 
+## Detailed documentations
+* [Hibernate4MemcachedRegionFactory](Hibernate4MemcachedRegionFactory)
+* [SpyMemcachedAdapter](SpyMemcachedAdapter)
+
 ## Depdendency
 [hibernate4memcached maven central repository](http://central.maven.org/maven2/kr/pe/kwonnam/hibernate4memcached/)
 
