@@ -5,6 +5,8 @@ Hibernate 4 Memcached Second Level Cache Implementation
 ## Current stable version
 0.6
 
+[ChangeLog](ChangeLog)
+
 ## Requirements
 * Java 6 or higher
 * Hibernate 4.2 or higher
