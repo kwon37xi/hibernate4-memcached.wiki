@@ -1,6 +1,6 @@
 [Hibernate4MemcachedRegionFactory](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-core/src/main/java/kr/pe/kwonnam/hibernate4memcached/Hibernate4MemcachedRegionFactory.java) is the main class of hibernate4-memcached.
 
-## configuration properties for hibernate
+### configuration properties for hibernate
     hibernate.cache.use_second_level_cache=true
     hibernate.cache.use_query_cache=true
     hibernate.cache.region.factory_class=kr.pe.kwonnam.hibernate4memcached.Hibernate4MemcachedRegionFactory
@@ -12,7 +12,7 @@
 * `hibernate.cache.default_cache_concurrency_strategy` : currently only `READ_ONLY`, `NONSTRICT_READ_WRITE` supported
 * `hibernate.cache.provider_configuration_file_resource_path` : optional. You can set all properties in JPA EntityManagerFactory properties(including `persistence.xml`) or SessionFactory properties or the file indicated by this property. The file must be in classpath. The property value must NOT start with `/`.
 
-## configuration properties for Hibernate4MemcachedRegionFactory
+### configuration properties for Hibernate4MemcachedRegionFactory
     h4m.adapter.class=kr.pe.kwonnam.hibernate4memcached.spymemcached.SpyMemcachedAdapter
     h4m.timestamper.class=kr.pe.kwonnam.hibernate4memcached.timestamper.HibernateCacheTimestamperMemcachedImpl
 
