@@ -23,7 +23,7 @@
 * KryoTranscoder compress the cached data with [lz4 compression library](https://github.com/jpountz/lz4-java).
 
     h4m.adapter.spymemcached.kryotranscoder.compression.threashold.bytes=20000
-
+    
 * `h4m.adapter.spymemcached.kryotranscoder.compression.threashold.bytes` indicates data bytes threashold for compression. If it's too small, that's not effective, just consumes more cpu. I think more than 20kb is ok.
 
 ### configuration properties for PlainAuthDescriptorGenerator
