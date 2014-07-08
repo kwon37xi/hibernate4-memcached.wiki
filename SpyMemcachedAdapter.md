@@ -17,11 +17,11 @@
 * `h4m.adapter.spymemcached.auth.generator` : optional. When authentication needed, set this property with [AuthDescriptorGenerator](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/AuthDescriptorGenerator.java) implementation class name. Currently only [PlainAuthDescriptorGenerator](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/authdescriptorgenerator/PlainAuthDescriptorGenerator.java) supported.
 * `h4m.adapter.spymemcached.auth.waittime.millis` : optional. Authentication wait timeout in milliseconds.
 
-## Transcoder
+### Transcoder
 Transocder is spymemcached cache data serialize/deserialze class.
 You can make your own transcoder.
 
-### configuration properties for KryoTranscoder
+#### configuration properties for KryoTranscoder
 [KryoTranscoder](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/KryoTranscoder.java) is currently only supported spymemcached transcoder implementation.
 
 KryoTranscoder compresses the cached data with [lz4 compression library](https://github.com/jpountz/lz4-java).
