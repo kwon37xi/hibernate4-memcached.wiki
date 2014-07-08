@@ -1,0 +1,1 @@
+[SpyMemcachedAdapter](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/SpyMemcachedAdapter.java) is an memcached connection adapter implementation for [spymemcached](https://code.google.com/p/spymemcached/).
