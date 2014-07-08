@@ -26,8 +26,11 @@ KryoTranscoder compresses the cached data with [lz4 compression library](https:/
 
 * `h4m.adapter.spymemcached.kryotranscoder.compression.threashold.bytes` indicates data bytes threashold for compression. If it's too small, that's not effective, just consumes more cpu. I think more than 20kb is ok.
 
-### configuration properties for PlainAuthDescriptorGenerator
-[PlainAuthDescriptorGenerator](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/authdescriptorgenerator/PlainAuthDescriptorGenerator.java) is an implementation of [AuthDescriptorGenerator](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/AuthDescriptorGenerator.java) interface. You need this when a memcached server requires SASL authentication.
+### Authentication
+If memcached server requires authentication, you can use [AuthDescriptorGenerator](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/AuthDescriptorGenerator.java) interface implementations.
+
+#### configuration properties for PlainAuthDescriptorGenerator
+[PlainAuthDescriptorGenerator](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/authdescriptorgenerator/PlainAuthDescriptorGenerator.java) is only supported AuthDescriptorGenerator. You need this when a memcached server requires SASL PLAIN username/password authentication.
 
 This implementation suppors PLAIN username/password SASL authentication.
 
