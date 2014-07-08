@@ -40,9 +40,7 @@ You can make your own AuthDescriptorGenerator.
 #### configuration properties for PlainAuthDescriptorGenerator
 [PlainAuthDescriptorGenerator](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-spymemcached-adapter/src/main/java/kr/pe/kwonnam/hibernate4memcached/spymemcached/authdescriptorgenerator/PlainAuthDescriptorGenerator.java) is only supported AuthDescriptorGenerator.
 
-This supports SASL PLAIN username/password authentication.
-
-This implementation suppors PLAIN username/password SASL authentication.
+This implementation supports PLAIN username/password SASL authentication.
 
     h4m.adapter.spymemcached.auth.plain.username=saslusername
     h4m.adapter.spymemcached.auth.plain.password=saslpassword
