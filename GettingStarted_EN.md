@@ -4,7 +4,7 @@ This page is about [hibernate4-memcached implementation - Hibernate4MemcachedReg
 
 You can make and use your own [MemcachedAdapter](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-core/src/main/java/kr/pe/kwonnam/hibernate4memcached/memcached/MemcachedAdapter.java) and Transcoder.
 
-* Currently supported concurrency strategis are `READ_ONLY`, `NONSTRICT_READ_WRITE`.
+* Currently supported concurrency strategies are `READ_ONLY`, `NONSTRICT_READ_WRITE`.
 * Memcached does not have region(namespace) concept but this cache implementation supports region conecpt. Refer to [Memcached Namespacing](https://code.google.com/p/memcached/wiki/NewProgrammingTricks#Namespacing)
 * When entity classes are changed, hibernate4-memcached checks `serialVersionUID` of those classes and if the `serialVersionUID`s are different, it ignores cached data quietly. So you must change `serialVersionUID` when class's fields are changed or just let JVM change the `serialVersionUID`.
 
