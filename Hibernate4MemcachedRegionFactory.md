@@ -1,5 +1,13 @@
 [Hibernate4MemcachedRegionFactory](https://github.com/kwon37xi/hibernate4-memcached/blob/master/hibernate4-memcached-core/src/main/java/kr/pe/kwonnam/hibernate4memcached/Hibernate4MemcachedRegionFactory.java) is the main class of hibernate4-memcached.
 
+### Supported concurency strategies
+* `READ_ONLY`
+* `NONSTRICT_READ_WRITE`
+
+### Features
+* Region(namespace) support. Refer to [Memcached Namespacing](https://code.google.com/p/memcached/wiki/NewProgrammingTricks#Namespacing).
+* When entity classes are changed, hibernate4-memcached checks `serialVersionUID` of those classes and if the `serialVersionUID`s are different, it ignores cached data quietly. So you must change `serialVersionUID` when class's fields are changed or just let JVM change the `serialVersionUID`.
+
 ### configuration properties for hibernate
     hibernate.cache.use_second_level_cache=true
     hibernate.cache.use_query_cache=true
