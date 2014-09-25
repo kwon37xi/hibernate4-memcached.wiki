@@ -23,6 +23,9 @@ Hibernate 4 Memcached Second Level Cache Implementation
 * Shortening query cache key : When you use query cache, the query cache key is too long for memcached key(max 250). So the key is shortened by MD5 + hashCode().
 * Many type of memcached adapters : You can add your own memcached adapter. I may add xmemcached, couchbase adapters.
 
+## Known Issues
+* DO NOT USE Query Cache with [Hibernate Multi Tenancy](http://docs.jboss.org/hibernate/orm/4.2/devguide/en-US/html/ch16.html)
+
 ## Getting Started
 * [Getting Started - English](GettingStarted_EN)
 * [Getting Started - Korean/한국어](GettingStarted_KO)
