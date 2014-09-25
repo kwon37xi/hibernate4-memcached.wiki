@@ -24,7 +24,7 @@ Hibernate 4 Memcached Second Level Cache Implementation
 * Many type of memcached adapters : You can add your own memcached adapter. I may add xmemcached, couchbase adapters.
 
 ## Known Issues
-* DO NOT USE Query Cache with [Hibernate Multi Tenancy](http://docs.jboss.org/hibernate/orm/4.2/devguide/en-US/html/ch16.html) #15 
+* DO NOT USE Query Cache with [Hibernate Multi Tenancy](http://docs.jboss.org/hibernate/orm/4.2/devguide/en-US/html/ch16.html) [#15](../issues/15)
 
 ## Getting Started
 * [Getting Started - English](GettingStarted_EN)
