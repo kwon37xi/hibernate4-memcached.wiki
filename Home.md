@@ -3,7 +3,7 @@
 Hibernate 4 Memcached Second Level Cache Implementation
 
 ## Current stable version
-0.6
+0.7
 
 [ChangeLog](ChangeLog)
 
