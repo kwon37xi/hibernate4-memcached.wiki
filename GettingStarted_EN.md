@@ -85,7 +85,7 @@ Refer to [Home](Home) for maven/gradle dependencies.
     List<YourEntity> findBySomething(Param yourparam);
 
 ## Caution
-* Region name and cache key prefix are used for memcached key. So you have to set the values whch can be used as memcached key.
+* Region name and cache key prefix are used for memcached key. So you have to set the values which can be used as memcached key.
 * I recommend not specifying `serialVersionUID`.
 * Beware of memcached limitations.
  * Key bytes max size : 250 bytes
